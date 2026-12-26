@@ -95,6 +95,20 @@ jobs:
           if [ -z "$SUMMARY" ]; then SUMMARY='"diag unavailable"'; fi
           echo "diag=$SUMMARY" >> "$GITHUB_OUTPUT"
 
+      # Publish diagnostics as a Release: body + assets are readable through
+      # the GitHub API / public download URLs (job outputs and log zips are not).
+      - name: Publish failure diagnostics as Release
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: diag-run-${{ github.run_id }}-${{ github.run_attempt }}
+          name: Build diagnostics (run ${{ github.run_number }})
+          body_path: diag-out.txt
+          files: |
+            diag-out.txt
+            install.log
+            build.log
+
       # Best-effort: also push captured logs to the build-log branch.
       - name: Push failure logs to build-log branch
         if: failure()
