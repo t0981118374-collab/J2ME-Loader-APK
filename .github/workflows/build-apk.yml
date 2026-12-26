@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      diag: ${{ steps.diag.outputs.diag }}
     steps:
       - uses: actions/checkout@v4
 
@@ -68,26 +70,44 @@ jobs:
           name: J2ME-Loader APK (run ${{ github.run_number }})
           files: app/build/outputs/apk/open/debug/*.apk
 
-      # Log download from the Actions API is blocked by CORS in our tooling,
-      # so on failure push the captured logs to the build-log branch instead.
+      # Report diagnostics through job outputs (readable via the Actions API;
+      # log-zip download and git push from the runner both proved unreliable).
+      - name: Report diagnostics as job output
+        if: failure()
+        id: diag
+        run: |
+          set +e
+          {
+            echo "PWD=$(pwd)"
+            echo "--- ls *.log *.txt at root ---"
+            ls -la *.log *.txt 2>&1
+            echo "--- find install.log ---"
+            find . -maxdepth 3 -name "install.log" 2>/dev/null
+            echo "--- .install-exit ---"
+            cat .install-exit 2>&1
+            echo "--- install.log error lines ---"
+            grep -inE "error|warn|exception|fail|cannot|unable|invalid|license|denied|no such|not found|prompt" install.log 2>&1 | head -60
+            echo "--- install.log last 60 lines ---"
+            tail -n 60 install.log 2>&1
+          } > diag-out.txt 2>&1
+          cat diag-out.txt
+          SUMMARY=$(python3 -c "import json,sys; t=open('diag-out.txt').read(); print(json.dumps(t[:6000]))" 2>/dev/null)
+          if [ -z "$SUMMARY" ]; then SUMMARY='"diag unavailable"'; fi
+          echo "diag=$SUMMARY" >> "$GITHUB_OUTPUT"
+
+      # Best-effort: also push captured logs to the build-log branch.
       - name: Push failure logs to build-log branch
         if: failure()
         run: |
           set +e
-          exec > >(tee diag.txt) 2>&1
-          echo "=== pwd ==="; pwd
-          echo "=== ls root ==="; ls -la
-          echo "=== find *.log ==="; find . -maxdepth 2 -name "*.log" 2>/dev/null
           mkdir -p ci-logs
-          cp -v install.log ci-logs/install.txt 2>&1 || echo "cp install.log FAILED"
-          cp -v build.log ci-logs/build.txt 2>&1 || echo "no build.log yet"
-          cp -v diag.txt ci-logs/diag.txt 2>&1 || echo "cp diag FAILED"
+          cp diag-out.txt ci-logs/diag.txt 2>/dev/null || true
+          cp install.log ci-logs/install.txt 2>/dev/null || true
+          cp build.log ci-logs/build.txt 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "=== git checkout ==="; git checkout -B build-log 2>&1 || echo "checkout FAILED"
-          echo "=== git status ==="; git status --porcelain --ignored | head -50
-          git add -f ci-logs diag.txt 2>&1 || echo "git add FAILED"
-          echo "=== ls ci-logs ==="; ls -la ci-logs
-          git commit -m "CI failure diagnostics for run ${{ github.run_id }} (attempt ${{ github.run_attempt }})" 2>&1 || echo "commit FAILED"
-          echo "=== git push ==="; git push origin build-log 2>&1 || echo "push FAILED"
+          git checkout -B build-log 2>&1 || true
+          git add -f ci-logs 2>&1 || true
+          git commit -m "CI failure diagnostics for run ${{ github.run_id }} (attempt ${{ github.run_attempt }})" 2>&1 || true
+          git push origin build-log 2>&1 || true
           true
