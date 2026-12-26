@@ -69,6 +69,7 @@ jobs:
 
       - name: Build open flavor APK (debug-signed)
         run: |
+          set -o pipefail
           printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
           printf 'ndk.dir=%s/ndk/20.0.5595860\n' "$ANDROID_HOME" >> local.properties
           cat local.properties
