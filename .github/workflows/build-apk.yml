@@ -79,19 +79,20 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: J2ME-Loader-APK
-          path: app/build/outputs/apk/open/debug/*.apk
+          if-no-files-found: error
+          path: app/build/outputs/apk/**/*.apk
 
       - name: Publish APK to Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-run-${{ github.run_id }}-${{ github.run_attempt }}
           name: J2ME-Loader APK (run ${{ github.run_number }})
-          files: app/build/outputs/apk/open/debug/*.apk
+          files: app/build/outputs/apk/**/*.apk
 
       # Report diagnostics through job outputs (readable via the Actions API;
       # log-zip download and git push from the runner both proved unreliable).
       - name: Report diagnostics as job output
-        if: failure()
+        if: always()
         id: diag
         run: |
           set +e
@@ -107,6 +108,12 @@ jobs:
             grep -inE "error|warn|exception|fail|cannot|unable|invalid|license|denied|no such|not found|prompt" install.log 2>&1 | head -60
             echo "--- install.log last 60 lines ---"
             tail -n 60 install.log 2>&1
+            echo "--- APK files found ---"
+            find . -name "*.apk" -not -path "./.git/*" 2>/dev/null
+            echo "--- outputs tree ---"
+            find app/build/outputs -type f 2>/dev/null | head -60
+            echo "--- build.log last 50 lines ---"
+            tail -n 50 build.log 2>&1
           } > diag-out.txt 2>&1
           cat diag-out.txt
           SUMMARY=$(python3 -c "import json,sys; t=open('diag-out.txt').read(); print(json.dumps(t[:6000]))" 2>/dev/null)
@@ -116,7 +123,7 @@ jobs:
       # Publish diagnostics as a Release: body + assets are readable through
       # the GitHub API / public download URLs (job outputs and log zips are not).
       - name: Publish failure diagnostics as Release
-        if: failure()
+        if: always()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: diag-run-${{ github.run_id }}-${{ github.run_attempt }}
