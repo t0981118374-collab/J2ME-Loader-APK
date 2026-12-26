@@ -1,0 +1,43 @@
+name: Build APK (J2ME-Loader 1.5.6)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Latest sdkmanager needs a modern JDK; the old AGP 3.3.2 build needs JDK 8.
+      - name: Set up JDK 17 (for sdkmanager)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK 29 + build-tools + NDK r20
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-29" "build-tools;29.0.2" "ndk;20.0.5595860"
+
+      - name: Set up JDK 8 (for Gradle 5.2.1 / AGP 3.3.2)
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+
+      - name: Build open flavor APK (debug-signed)
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleOpenDebug --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: J2ME-Loader-APK
+          path: app/build/outputs/apk/open/debug/*.apk
