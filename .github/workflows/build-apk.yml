@@ -77,8 +77,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B build-log
           mkdir -p ci-logs
-          cp install.log ci-logs/install.log 2>/dev/null || true
-          cp build.log ci-logs/build.log 2>/dev/null || true
-          git add ci-logs
+          cp install.log ci-logs/install.txt 2>/dev/null || true
+          cp build.log ci-logs/build.txt 2>/dev/null || true
+          git add -f ci-logs
           git commit -m "CI failure diagnostics for run ${{ github.run_id }} (attempt ${{ github.run_attempt }})" || true
           git push origin build-log
