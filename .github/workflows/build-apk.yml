@@ -73,12 +73,21 @@ jobs:
       - name: Push failure logs to build-log branch
         if: failure()
         run: |
+          set +e
+          exec > >(tee diag.txt) 2>&1
+          echo "=== pwd ==="; pwd
+          echo "=== ls root ==="; ls -la
+          echo "=== find *.log ==="; find . -maxdepth 2 -name "*.log" 2>/dev/null
+          mkdir -p ci-logs
+          cp -v install.log ci-logs/install.txt 2>&1 || echo "cp install.log FAILED"
+          cp -v build.log ci-logs/build.txt 2>&1 || echo "no build.log yet"
+          cp -v diag.txt ci-logs/diag.txt 2>&1 || echo "cp diag FAILED"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B build-log
-          mkdir -p ci-logs
-          cp install.log ci-logs/install.txt 2>/dev/null || true
-          cp build.log ci-logs/build.txt 2>/dev/null || true
-          git add -f ci-logs
-          git commit -m "CI failure diagnostics for run ${{ github.run_id }} (attempt ${{ github.run_attempt }})" || true
-          git push origin build-log
+          echo "=== git checkout ==="; git checkout -B build-log 2>&1 || echo "checkout FAILED"
+          echo "=== git status ==="; git status --porcelain --ignored | head -50
+          git add -f ci-logs diag.txt 2>&1 || echo "git add FAILED"
+          echo "=== ls ci-logs ==="; ls -la ci-logs
+          git commit -m "CI failure diagnostics for run ${{ github.run_id }} (attempt ${{ github.run_attempt }})" 2>&1 || echo "commit FAILED"
+          echo "=== git push ==="; git push origin build-log 2>&1 || echo "push FAILED"
+          true
