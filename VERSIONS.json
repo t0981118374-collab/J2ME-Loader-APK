@@ -1,14 +1,26 @@
 {
-  "_version": "1.0.0-wave.1.2",
-  "updatedAt": "2026-12-29T23:07:49.005Z",
-  "wave": "1/2",
-  "totalFiles": 50,
+  "_version": "1.0.0",
+  "updatedAt": "2026-12-29T23:08:07.274Z",
+  "wave": "2/2",
+  "totalFiles": 75,
   "files": {
+    ".github/workflows/build-apk.yml": {
+      "version": "1.0.0",
+      "sha256_16": "1b15ccb2209354f1",
+      "gitSha": "f8f4ecd42f0008b83526571251192b2b49b83b68",
+      "size": 1685
+    },
     ".gitignore": {
       "version": "1.0.0",
       "sha256_16": "7193c28a100e119d",
       "gitSha": "9a47b0b479e4a22b0444c684e980b81b4d77b6a9",
       "size": 271
+    },
+    "README.md": {
+      "version": "1.0.0",
+      "sha256_16": "68d7f8fa1980577f",
+      "gitSha": "90b6750635eb2870ac0cde6c003995432bc44036",
+      "size": 1148
     },
     "app/.gitignore": {
       "version": "1.0.0",
@@ -303,6 +315,144 @@
       "sha256_16": "61c3363c51f73d15",
       "gitSha": "d9ae37cb50d6528261e9e418699f4168a9233b89",
       "size": 10911
+    },
+    "app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "version": "1.0.0",
+      "sha256_16": "f07a6ca45f34d067",
+      "gitSha": "7d8a6e7efc8bbe8b37538abc44d7a05dbfd2e9a1",
+      "size": 16823
+    },
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+      "version": "1.0.0",
+      "sha256_16": "1e45a25868a60f30",
+      "gitSha": "5b810ee11812f3539bc7463c4135c4fecc902572",
+      "size": 17744
+    },
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "version": "1.0.0",
+      "sha256_16": "b2be259ef5a410ec",
+      "gitSha": "b27fa60e31f8969eccdd556e628a70be834af61c",
+      "size": 26727
+    },
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+      "version": "1.0.0",
+      "sha256_16": "35a7319eb352cfd0",
+      "gitSha": "1990db7457e1ea50a3910727fe50cbcbb7dcb51b",
+      "size": 27805
+    },
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "version": "1.0.0",
+      "sha256_16": "c7493fdfb53a6df5",
+      "gitSha": "d932d75ec58d365596aee05e68aa4d07fb2abe62",
+      "size": 39916
+    },
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+      "version": "1.0.0",
+      "sha256_16": "4f600c2b22cbe608",
+      "gitSha": "d8b1cf6937ecefc89d7b6358f4a9c16d1d47a92a",
+      "size": 40609
+    },
+    "app/src/main/res/values/colors.xml": {
+      "version": "1.0.0",
+      "sha256_16": "57681038afd005dc",
+      "gitSha": "ca1931bca99e3b8a4c753ae1a1c41428e5622484",
+      "size": 379
+    },
+    "app/src/main/res/values/strings.xml": {
+      "version": "1.0.0",
+      "sha256_16": "d5ca3703c526c957",
+      "gitSha": "1f197f40eaca089e782981b6d33380f10af0d726",
+      "size": 933
+    },
+    "app/src/main/res/values/themes.xml": {
+      "version": "1.0.0",
+      "sha256_16": "7aaf06bf76e2716f",
+      "gitSha": "ccf228bcd0f9689cdb3131d7001bca42d88e8acf",
+      "size": 235
+    },
+    "app/src/main/res/xml/backup_rules.xml": {
+      "version": "1.0.0",
+      "sha256_16": "173c90cbeb773e6a",
+      "gitSha": "90529f8308df85b28292e3fbe783198efe9f8dfc",
+      "size": 479
+    },
+    "app/src/main/res/xml/data_extraction_rules.xml": {
+      "version": "1.0.0",
+      "sha256_16": "30ae995624fd57d8",
+      "gitSha": "0c4f95cab912665e8bfd0f0856471908c4d10d5b",
+      "size": 552
+    },
+    "app/src/main/res/xml/file_paths.xml": {
+      "version": "1.0.0",
+      "sha256_16": "f1462a5989351344",
+      "gitSha": "164dadee21f08d8c22170cdbb31f37f891e472df",
+      "size": 321
+    },
+    "app/src/test/java/com/example/ExampleRobolectricTest.kt": {
+      "version": "1.0.0",
+      "sha256_16": "932fd6a109489e7c",
+      "gitSha": "72d6abd4d8a115be0504bf9ba5bd7354a3bcabbc",
+      "size": 614
+    },
+    "app/src/test/java/com/example/ExampleUnitTest.kt": {
+      "version": "1.0.0",
+      "sha256_16": "23f42e47e120caa2",
+      "gitSha": "e8edd2c5ce97e52b2aec4264020ba783c24e451d",
+      "size": 325
+    },
+    "app/src/test/resources/robolectric.properties": {
+      "version": "1.0.0",
+      "sha256_16": "29500ae8d9616ffc",
+      "gitSha": "5a5bd332018f42276a65b34fd30daca666017c7f",
+      "size": 102
+    },
+    "build.gradle.kts": {
+      "version": "1.0.0",
+      "sha256_16": "aae50bb56871bbe6",
+      "gitSha": "a0be215ded5e16d0df2d57ded20f8f2fbec65583",
+      "size": 361
+    },
+    "gradle.properties": {
+      "version": "1.0.0",
+      "sha256_16": "f46953b0506c51c9",
+      "gitSha": "bf26ee594cd72b1b12305714ccc42eed92e58f73",
+      "size": 1546
+    },
+    "gradle/libs.versions.toml": {
+      "version": "1.0.0",
+      "sha256_16": "18b622cd99b207e6",
+      "gitSha": "d1f3b3445395bf86ea41dec5e119fddf1270ff4f",
+      "size": 6979
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "version": "1.0.0",
+      "sha256_16": "b3a875ddc1f04474",
+      "gitSha": "61285a659d17295f1de7c53e24fdf13ad755c379",
+      "size": 46175
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "version": "1.0.0",
+      "sha256_16": "a180163249c72524",
+      "gitSha": "37f78a6af8379e9ac907b8527c9c68807bf42d20",
+      "size": 252
+    },
+    "gradlew": {
+      "version": "1.0.0",
+      "sha256_16": "fb68debc1b1acf8e",
+      "gitSha": "adff685a0348c64b2b64f0b302f1f82b28eeaaea",
+      "size": 8618
+    },
+    "settings.gradle.kts": {
+      "version": "1.0.0",
+      "sha256_16": "774015878784501d",
+      "gitSha": "baeb7a575102d3fab326584267e51e44f3cc1c68",
+      "size": 549
+    },
+    "third_party/nano_j2me.tar.gz": {
+      "version": "1.0.0",
+      "sha256_16": "2e8bdbe22a1b1199",
+      "gitSha": "76b73f63e8a3a44055d95532425b01a57d32e7a4",
+      "size": 3704210
     }
   }
 }

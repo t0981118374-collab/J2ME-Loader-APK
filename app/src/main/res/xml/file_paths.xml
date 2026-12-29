@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="app_logs" path="app_logs/" />
+    <files-path name="workspace" path="workspace/" />
+    <files-path name="j2me_ipc" path="j2me_ipc/" />
+    <cache-path name="shared_cache" path="." />
+</paths>

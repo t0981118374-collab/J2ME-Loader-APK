@@ -1,153 +1,41 @@
-name: Build APK (J2ME-Loader 1.5.6)
-
+name: Build APK
 on:
   push:
-    branches: [main]
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      diag: ${{ steps.diag.outputs.diag }}
     steps:
       - uses: actions/checkout@v4
-
-      # Latest sdkmanager needs a modern JDK; the old AGP 3.3.2 build needs JDK 8.
-      - name: Set up JDK 17 (for sdkmanager)
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-
-      # GitHub ubuntu runners already ship the Android SDK command-line tools.
-      # (android-actions/setup-android@v3 fails on current runner images, so
-      # install the packages directly with sdkmanager instead.)
-      - name: Install SDK 29 + build-tools + NDK r20
+          java-version: '21'
+      - name: Chuẩn bị mã nguồn
         run: |
-          set +e
-          {
-            echo "ANDROID_HOME=$ANDROID_HOME"
-            ls -la "$ANDROID_HOME/cmdline-tools" || true
-            find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null || true
-            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-            [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
-            echo "Using sdkmanager: $SDKMANAGER"
-            "$SDKMANAGER" --version
-            # New sdkmanager versions prompt on the tty and ignore piped
-            # `yes` answers, so write the license hash files directly.
-            mkdir -p "$ANDROID_HOME/licenses"
-            printf '%s\n' "8933bad161af4178b1185d1a37fbf41ea5269c55" "d56f5187479451eabf01fb78af6dfcb131a6481e" "24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
-            printf '%s\n' "84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
-            printf '%s\n' "601085b94cd77f0b54ff817800fa313e5e35c2d" > "$ANDROID_HOME/licenses/android-googletv-license"
-            ls -la "$ANDROID_HOME/licenses"
-            yes | "$SDKMANAGER" --licenses
-            "$SDKMANAGER" "platforms;android-29" "build-tools;29.0.2"
-            EC1=$?
-            echo "sdkmanager platforms/build-tools exit: $EC1"
-            # Current sdkmanager repository no longer lists old NDK versions,
-            # so fetch the NDK r20 zip directly from Google's repository.
-            if [ ! -x "$ANDROID_HOME/ndk/20.0.5595860/ndk-build" ]; then
-              echo "Downloading NDK r20 (direct zip)..."
-              curl -fsSL -o /tmp/android-ndk-r20.zip https://dl.google.com/android/repository/android-ndk-r20-linux-x86_64.zip && mkdir -p "$ANDROID_HOME/ndk" && unzip -q /tmp/android-ndk-r20.zip -d /tmp/ndk20 && rm -rf "$ANDROID_HOME/ndk/20.0.5595860" && mv /tmp/ndk20/android-ndk-r20 "$ANDROID_HOME/ndk/20.0.5595860"
-              EC2=$?
-              echo "NDK r20 download exit: $EC2"
-              if [ "$EC1" -eq 0 ]; then EC1=$EC2; fi
-            fi
-            echo $EC1 > .install-exit
-            ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk" || true
-          } 2>&1 | tee install.log
-          exit "$(cat .install-exit 2>/dev/null || echo 1)"
-
-      - name: Set up JDK 8 (for Gradle 5.2.1 / AGP 3.3.2)
-        uses: actions/setup-java@v4
-        with:
-          distribution: zulu
-          java-version: '8'
-
-      - name: Build open flavor APK (debug-signed)
+          # Nếu chỉ tải nguyên file zip lên repo thì giải nén đè vào đây
+          zip=$(ls -t *.zip 2>/dev/null | head -1 || true)
+          if [ -n "$zip" ]; then unzip -qo "$zip" -x '.github/*'; fi
+          tar xzf third_party/nano_j2me.tar.gz -C third_party
+          test -f app/src/main/cpp/CMakeLists.txt
+      - name: Build lõi game (arm64)
         run: |
-          set -o pipefail
-          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
-          printf 'ndk.dir=%s/ndk/20.0.5595860\n' "$ANDROID_HOME" >> local.properties
-          cat local.properties
-          chmod +x gradlew
-          ./gradlew :app:assembleOpenDebug --stacktrace 2>&1 | tee build.log
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: J2ME-Loader-APK
-          if-no-files-found: error
-          path: app/build/outputs/apk/**/*.apk
-
-      - name: Publish APK to Releases
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: apk-run-${{ github.run_id }}-${{ github.run_attempt }}
-          name: J2ME-Loader APK (run ${{ github.run_number }})
-          files: app/build/outputs/apk/**/*.apk
-
-      # Report diagnostics through job outputs (readable via the Actions API;
-      # log-zip download and git push from the runner both proved unreliable).
-      - name: Report diagnostics as job output
-        if: always()
-        id: diag
+          cmake -S app/src/main/cpp -B /tmp/nj \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/nj --target nj2me_cli -j"$(nproc)"
+          mkdir -p app/src/main/jniLibs/arm64-v8a
+          cp /tmp/nj/libnj2me_cli.so app/src/main/jniLibs/arm64-v8a/
+      - name: Build APK
         run: |
-          set +e
-          {
-            echo "PWD=$(pwd)"
-            echo "--- ls *.log *.txt at root ---"
-            ls -la *.log *.txt 2>&1
-            echo "--- find install.log ---"
-            find . -maxdepth 3 -name "install.log" 2>/dev/null
-            echo "--- .install-exit ---"
-            cat .install-exit 2>&1
-            echo "--- install.log error lines ---"
-            grep -inE "error|warn|exception|fail|cannot|unable|invalid|license|denied|no such|not found|prompt" install.log 2>&1 | head -60
-            echo "--- install.log last 60 lines ---"
-            tail -n 60 install.log 2>&1
-            echo "--- APK files found ---"
-            find . -name "*.apk" -not -path "./.git/*" 2>/dev/null
-            echo "--- outputs tree ---"
-            find app/build/outputs -type f 2>/dev/null | head -60
-            echo "--- build.log last 50 lines ---"
-            tail -n 50 build.log 2>&1
-          } > diag-out.txt 2>&1
-          cat diag-out.txt
-          SUMMARY=$(python3 -c "import json,sys; t=open('diag-out.txt').read(); print(json.dumps(t[:6000]))" 2>/dev/null)
-          if [ -z "$SUMMARY" ]; then SUMMARY='"diag unavailable"'; fi
-          echo "diag=$SUMMARY" >> "$GITHUB_OUTPUT"
-
-      # Publish diagnostics as a Release: body + assets are readable through
-      # the GitHub API / public download URLs (job outputs and log zips are not).
-      - name: Publish failure diagnostics as Release
-        if: always()
-        uses: softprops/action-gh-release@v2
+          [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android \
+            -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=Android Debug"
+          bash gradlew :app:assembleDebug
+          unzip -l app/build/outputs/apk/debug/*.apk | grep libnj2me_cli.so
+          mkdir -p /tmp/apk && cp app/build/outputs/apk/debug/*.apk /tmp/apk/
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: diag-run-${{ github.run_id }}-${{ github.run_attempt }}
-          name: Build diagnostics (run ${{ github.run_number }})
-          body_path: diag-out.txt
-          files: |
-            diag-out.txt
-            install.log
-            build.log
-
-      # Best-effort: also push captured logs to the build-log branch.
-      - name: Push failure logs to build-log branch
-        if: failure()
-        run: |
-          set +e
-          mkdir -p ci-logs
-          cp diag-out.txt ci-logs/diag.txt 2>/dev/null || true
-          cp install.log ci-logs/install.txt 2>/dev/null || true
-          cp build.log ci-logs/build.txt 2>/dev/null || true
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B build-log 2>&1 || true
-          git add -f ci-logs 2>&1 || true
-          git commit -m "CI failure diagnostics for run ${{ github.run_id }} (attempt ${{ github.run_attempt }})" 2>&1 || true
-          git push origin build-log 2>&1 || true
-          true
+          name: apk
+          path: /tmp/apk/*.apk
