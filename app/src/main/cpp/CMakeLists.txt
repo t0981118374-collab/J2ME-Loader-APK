@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.18)
+project(nj2me_cli C)
+foreach(o TESTS CLI LIBRETRO SDL2 EMBEDDED_PORTS POSIX_NETWORK)
+  set(NJ_BUILD_${o} OFF CACHE BOOL "" FORCE)
+endforeach()
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/nano_j2me nano_j2me EXCLUDE_FROM_ALL)
+add_executable(nj2me_cli nj_cli_main.c)
+target_link_libraries(nj2me_cli PRIVATE nj2me::nj2me)
+# Đặt tên .so để Android giải nén vào nativeLibraryDir và cho phép chạy
+set_target_properties(nj2me_cli PROPERTIES OUTPUT_NAME nj2me_cli PREFIX "lib" SUFFIX ".so")
+if(ANDROID)
+  target_link_options(nj2me_cli PRIVATE -Wl,-z,max-page-size=16384)
+endif()

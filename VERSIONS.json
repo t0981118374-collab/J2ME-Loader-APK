@@ -1,0 +1,308 @@
+{
+  "_version": "1.0.0-wave.1.2",
+  "updatedAt": "2026-12-29T23:07:49.005Z",
+  "wave": "1/2",
+  "totalFiles": 50,
+  "files": {
+    ".gitignore": {
+      "version": "1.0.0",
+      "sha256_16": "7193c28a100e119d",
+      "gitSha": "9a47b0b479e4a22b0444c684e980b81b4d77b6a9",
+      "size": 271
+    },
+    "app/.gitignore": {
+      "version": "1.0.0",
+      "sha256_16": "5b46eb48d96e8571",
+      "gitSha": "796b96d1c402326528b4ba3c12ee9d92d0e212e9",
+      "size": 7
+    },
+    "app/build.gradle.kts": {
+      "version": "1.0.0",
+      "sha256_16": "3a7817a0fb89373a",
+      "gitSha": "635eb8b364e6052faf1d750cb053ddd91af68700",
+      "size": 5533
+    },
+    "app/proguard-rules.pro": {
+      "version": "1.0.0",
+      "sha256_16": "1cf8c57e8f79c250",
+      "gitSha": "f1b424510da51fd82143bc74a0a801ae5a1e2fcd",
+      "size": 751
+    },
+    "app/src/androidTest/java/com/example/ExampleInstrumentedTest.kt": {
+      "version": "1.0.0",
+      "sha256_16": "c6ef958cafb00dbe",
+      "gitSha": "5e4660ceb7b7bfb2039aa32b62265ec955b4d63c",
+      "size": 643
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "version": "1.0.0",
+      "sha256_16": "5ef5785ccce49c7d",
+      "gitSha": "d28c8395408f1b41cfdb71ab5eaee8c3d528812a",
+      "size": 1673
+    },
+    "app/src/main/assets/bridge_sdk.js": {
+      "version": "1.0.0",
+      "sha256_16": "3ef2b239466500c2",
+      "gitSha": "3c3a1e4700cb8df4bfe249beb8c4d71e87836c07",
+      "size": 4542
+    },
+    "app/src/main/assets/samples/audiodemo.jar": {
+      "version": "1.0.0",
+      "sha256_16": "0edefd8a108038bf",
+      "gitSha": "04834476ba9bdae373821e22e5ed48f9e07347e6",
+      "size": 10346
+    },
+    "app/src/main/assets/samples/colordemo.jar": {
+      "version": "1.0.0",
+      "sha256_16": "7572e60101c89802",
+      "gitSha": "0ff644455b848573c15330c773b34fecc081e5a5",
+      "size": 1438
+    },
+    "app/src/main/assets/samples/keysdemo.jar": {
+      "version": "1.0.0",
+      "sha256_16": "9c5c4c6dc52f6a2b",
+      "gitSha": "590ddc390dafcb08633f01460bc293600f24bbd6",
+      "size": 1849
+    },
+    "app/src/main/assets/samples/mididemo.jar": {
+      "version": "1.0.0",
+      "sha256_16": "104ddf1a5f105434",
+      "gitSha": "4fc68f62c0238c822d261c57ccea9160d6f6de98",
+      "size": 2348
+    },
+    "app/src/main/assets/samples/textdemo.jar": {
+      "version": "1.0.0",
+      "sha256_16": "1f98e352c02210bf",
+      "gitSha": "e9b973848592f6adb116425e78fc625360bf7ccc",
+      "size": 3931
+    },
+    "app/src/main/assets/terminal/LICENSE": {
+      "version": "1.0.0",
+      "sha256_16": "b569f629d00f2626",
+      "gitSha": "4472336c9f3dee53c82f951cff3d9ddbadc65614",
+      "size": 1261
+    },
+    "app/src/main/assets/terminal/index.html": {
+      "version": "1.0.0",
+      "sha256_16": "b5ed72fdfa30a827",
+      "gitSha": "19ceba68faa54adfb2bb8fcf16d7948b27b42395",
+      "size": 4336
+    },
+    "app/src/main/assets/terminal/xterm.css": {
+      "version": "1.0.0",
+      "sha256_16": "ba8e698566948898",
+      "gitSha": "e97b6439055da076119d8ce42225944623b80e9b",
+      "size": 5559
+    },
+    "app/src/main/assets/terminal/xterm.js": {
+      "version": "1.0.0",
+      "sha256_16": "1f991ac3b4b283eb",
+      "gitSha": "7ca75f8e5ec2a0741333130fd63fb9c79d9c2023",
+      "size": 289441
+    },
+    "app/src/main/cpp/CMakeLists.txt": {
+      "version": "1.0.0",
+      "sha256_16": "6fa1c108c117e7f3",
+      "gitSha": "46a45dedec89e296f2e3e10f3c70bc9e58e8d83c",
+      "size": 648
+    },
+    "app/src/main/cpp/nj_cli_main.c": {
+      "version": "1.0.0",
+      "sha256_16": "a0fb10029fe1474e",
+      "gitSha": "0a3b9e659540d40d2d5c0bd4f50f834e8cedf2e9",
+      "size": 10915
+    },
+    "app/src/main/java/com/example/MainActivity.kt": {
+      "version": "1.0.0",
+      "sha256_16": "b7e37ea9286144c8",
+      "gitSha": "19c9da0eb7f3c4f78e52f5b404cc0ba486789e87",
+      "size": 17479
+    },
+    "app/src/main/java/com/example/core/AppLogs.kt": {
+      "version": "1.0.0",
+      "sha256_16": "bf38acdae604748d",
+      "gitSha": "6858f6fb5573d18533afd28eb275279c122b25a3",
+      "size": 7022
+    },
+    "app/src/main/java/com/example/core/BridgeModels.kt": {
+      "version": "1.0.0",
+      "sha256_16": "63ba2439892fc1da",
+      "gitSha": "bfa7ee13e6daf1f2c852e465b907b6596ccb26b6",
+      "size": 8093
+    },
+    "app/src/main/java/com/example/core/BrowserFeatures.kt": {
+      "version": "1.0.0",
+      "sha256_16": "9686df38208f05b9",
+      "gitSha": "2eb3d1b07c435fea5f39c1629415a046f3afb053",
+      "size": 5426
+    },
+    "app/src/main/java/com/example/core/J2meClient.kt": {
+      "version": "1.0.0",
+      "sha256_16": "f94a5247f73d96a1",
+      "gitSha": "5b3b942ad2f3eade5c8d6078a8514f11205a559a",
+      "size": 38304
+    },
+    "app/src/main/java/com/example/core/NanoShellViewModel.kt": {
+      "version": "1.0.0",
+      "sha256_16": "2b9442ec9ad2c63e",
+      "gitSha": "b3838c1442a8ca0de9fb0e68539975b1165b612d",
+      "size": 26404
+    },
+    "app/src/main/java/com/example/core/StorageRouter.kt": {
+      "version": "1.0.0",
+      "sha256_16": "2f8a42ada6455b36",
+      "gitSha": "d7380b8a53c66ac2b8b3d0dfccdab6f3f08137a3",
+      "size": 34241
+    },
+    "app/src/main/java/com/example/core/StudioBridge.kt": {
+      "version": "1.0.0",
+      "sha256_16": "6110cdfb32d41073",
+      "gitSha": "baef48f39d63544c1eeaf61a3e3f33c566987ccd",
+      "size": 11912
+    },
+    "app/src/main/java/com/example/core/TerminalEngine.kt": {
+      "version": "1.0.0",
+      "sha256_16": "00533edf25c9f219",
+      "gitSha": "3fe2e8a25a0cf8bb9f5d217f41b80360eb670548",
+      "size": 8686
+    },
+    "app/src/main/java/com/example/ui/screens/AiBrowserScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "462388350045efb3",
+      "gitSha": "07bc4aecf0bb93c54cddcd59236d392cc1a1742a",
+      "size": 26003
+    },
+    "app/src/main/java/com/example/ui/screens/HtmlSandboxScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "019c256cbe7e4074",
+      "gitSha": "281919778781bdf4e778dcc0ea0d9f67f73dfbf2",
+      "size": 1775
+    },
+    "app/src/main/java/com/example/ui/screens/J2meGameScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "6715328bd837dd38",
+      "gitSha": "43689eb0b33b74cbd76a8908160a4efb4ac07414",
+      "size": 26462
+    },
+    "app/src/main/java/com/example/ui/screens/PlaygroundScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "e255c3d80fa8da4c",
+      "gitSha": "805ef751b592422f9bd6e61848b54c9446a2e8ac",
+      "size": 13253
+    },
+    "app/src/main/java/com/example/ui/screens/SettingsLogsScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "5efa9f8e83b4afff",
+      "gitSha": "ccbda5c5b36dae91dafcd5da9f895bc1bfb9027a",
+      "size": 20486
+    },
+    "app/src/main/java/com/example/ui/screens/TerminalScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "be6c1f981f0ce6aa",
+      "gitSha": "5e9da71ca709f61e966eadcc0dd8ff7608b83b38",
+      "size": 14205
+    },
+    "app/src/main/java/com/example/ui/screens/WorkspaceExplorerScreen.kt": {
+      "version": "1.0.0",
+      "sha256_16": "623391a8846cd269",
+      "gitSha": "180dee6f75dc070f4bab47485b4e73ee5a87f72a",
+      "size": 21555
+    },
+    "app/src/main/java/com/example/ui/theme/Color.kt": {
+      "version": "1.0.0",
+      "sha256_16": "60136721658e8881",
+      "gitSha": "22f7bcdd9a09e6c6435f1cd1cdd689a9dfae14bc",
+      "size": 1406
+    },
+    "app/src/main/java/com/example/ui/theme/Theme.kt": {
+      "version": "1.0.0",
+      "sha256_16": "02a4918ff6e4fcbb",
+      "gitSha": "2a81a2d20b1116c8104ed590c34f5c67d00f612b",
+      "size": 3132
+    },
+    "app/src/main/java/com/example/ui/theme/Type.kt": {
+      "version": "1.0.0",
+      "sha256_16": "4e27a61dad52d319",
+      "gitSha": "ee140367aae2f073b749f35e0fa787e4b99a87af",
+      "size": 2688
+    },
+    "app/src/main/res/drawable/ic_launcher_background.xml": {
+      "version": "1.0.0",
+      "sha256_16": "a05c7e27093df425",
+      "gitSha": "28c586ea6f67cff157e268754c48a45f192342a7",
+      "size": 330
+    },
+    "app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "version": "1.0.0",
+      "sha256_16": "654d335695120a7a",
+      "gitSha": "0e908789aa2489cd4163f68f917fe5ca67e1d82e",
+      "size": 299
+    },
+    "app/src/main/res/drawable/img_empty_workspace_1798472324178.jpg": {
+      "version": "1.0.0",
+      "sha256_16": "94b6643db9d56318",
+      "gitSha": "ab46492a3a49dd47aad4c20f70e47790e2b3fa23",
+      "size": 489805
+    },
+    "app/src/main/res/drawable/nanoshell_icon_fg_1798472323255.jpg": {
+      "version": "1.0.0",
+      "sha256_16": "3f67bd261cbcd19d",
+      "gitSha": "de798fe637d17bf97ffa8a430a96701411de6f7e",
+      "size": 385014
+    },
+    "app/src/main/res/font/inter.ttf": {
+      "version": "1.0.0",
+      "sha256_16": "db2007cac3f58427",
+      "gitSha": "c6678a668b8da1eeecb02e34e745ae5cba3a0fb4",
+      "size": 66592
+    },
+    "app/src/main/res/font/jetbrains_mono.ttf": {
+      "version": "1.0.0",
+      "sha256_16": "a187c78346862e42",
+      "gitSha": "782d62044b89a4c85489948200b30b8edc00e3e1",
+      "size": 57404
+    },
+    "app/src/main/res/font/space_grotesk.ttf": {
+      "version": "1.0.0",
+      "sha256_16": "fb761573c86732cc",
+      "gitSha": "c057ee6d30a1b11d30f3dbdf52c871bb14ad4949",
+      "size": 31964
+    },
+    "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "version": "1.0.0",
+      "sha256_16": "6d0988175971f41b",
+      "gitSha": "b3e26b4c60c27edeec7775191674317dd7a9f652",
+      "size": 344
+    },
+    "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "version": "1.0.0",
+      "sha256_16": "6d0988175971f41b",
+      "gitSha": "b3e26b4c60c27edeec7775191674317dd7a9f652",
+      "size": 344
+    },
+    "app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "version": "1.0.0",
+      "sha256_16": "0af02f89f41d2fe9",
+      "gitSha": "f96927acd28fce2079b054f211ebc9675a04d0a0",
+      "size": 13314
+    },
+    "app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+      "version": "1.0.0",
+      "sha256_16": "47216a0c0c6de472",
+      "gitSha": "b340ae69c3121fa40d9a14073aa988a5fc63d0c5",
+      "size": 13938
+    },
+    "app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "version": "1.0.0",
+      "sha256_16": "fe8cf256f08c94ff",
+      "gitSha": "cdf8e8a66648fd3090bc9a597c02f8f47787da58",
+      "size": 10548
+    },
+    "app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+      "version": "1.0.0",
+      "sha256_16": "61c3363c51f73d15",
+      "gitSha": "d9ae37cb50d6528261e9e418699f4168a9233b89",
+      "size": 10911
+    }
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NanoShell Terminal (xterm.js 5.5.0)</title>
+  <link rel="stylesheet" href="./xterm.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #070A0F;
+      overflow: hidden;
+    }
+    #terminal {
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+    .xterm {
+      height: 100%;
+    }
+    .xterm-viewport::-webkit-scrollbar {
+      width: 6px;
+    }
+    .xterm-viewport::-webkit-scrollbar-thumb {
+      background: #232C3E;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script src="./xterm.js"></script>
+  <script>
+    (function () {
+      const container = document.getElementById('terminal');
+      const term = new Terminal({
+        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+        fontSize: 12,
+        lineHeight: 1.32,
+        cursorBlink: true,
+        cursorStyle: 'block',
+        convertEol: true,
+        scrollback: 1000,
+        theme: {
+          background: '#070A0F',
+          foreground: '#DCE6F4',
+          cursor: '#2EE6A6',
+          cursorAccent: '#070A0F',
+          selectionBackground: 'rgba(46, 230, 166, 0.28)',
+          black: '#070A0F',
+          red: '#FF5C6C',
+          green: '#2EE6A6',
+          yellow: '#F5A623',
+          blue: '#5BA8FF',
+          magenta: '#C792EA',
+          cyan: '#4FD1C5',
+          white: '#DCE6F4',
+          brightBlack: '#5E6C84',
+          brightRed: '#FF7A88',
+          brightGreen: '#5FF0BD',
+          brightYellow: '#FFC04D',
+          brightBlue: '#82BFFF',
+          brightMagenta: '#D8B4F8',
+          brightCyan: '#7DE2D9',
+          brightWhite: '#FFFFFF'
+        }
+      });
+
+      term.open(container);
+
+      function fitTerminal() {
+        try {
+          const core = term._core;
+          const dims = core && core._renderService && core._renderService.dimensions;
+          const cellW = (dims && dims.css && dims.css.cell && dims.css.cell.width) || 7.25;
+          const cellH = (dims && dims.css && dims.css.cell && dims.css.cell.height) || 16.5;
+          const cols = Math.max(24, Math.floor((container.clientWidth - 16) / cellW));
+          const rows = Math.max(8, Math.floor((container.clientHeight - 12) / cellH));
+          if (term.cols !== cols || term.rows !== rows) {
+            term.resize(cols, rows);
+          }
+          if (window.TermHost && window.TermHost.onResize) {
+            window.TermHost.onResize(cols, rows);
+          }
+        } catch (_) {}
+      }
+
+      let lineBuf = '';
+      term.onData(function (data) {
+        if (data === '\r') {
+          const cmd = lineBuf;
+          lineBuf = '';
+          term.write('\r\n');
+          if (cmd.trim().length > 0 && window.TermHost && window.TermHost.sendCommand) {
+            window.TermHost.sendCommand(cmd);
+          }
+        } else if (data === '\u007F') {
+          if (lineBuf.length > 0) {
+            lineBuf = lineBuf.slice(0, -1);
+            term.write('\b \b');
+          }
+        } else if (data === '\u0003') {
+          lineBuf = '';
+          term.write('^C\r\n');
+        } else if (data === '\u000C') {
+          lineBuf = '';
+          if (window.TermHost && window.TermHost.clear) {
+            window.TermHost.clear();
+          } else {
+            term.clear();
+          }
+        } else if (data >= ' ') {
+          lineBuf += data;
+          term.write(data);
+        }
+      });
+
+      window.termWrite = function (text) {
+        term.write(text);
+        term.scrollToBottom();
+      };
+
+      window.termWriteln = function (text) {
+        term.writeln(text);
+        term.scrollToBottom();
+      };
+
+      window.termClear = function () {
+        lineBuf = '';
+        term.clear();
+        term.reset();
+      };
+
+      window.termFocus = function () {
+        term.focus();
+      };
+
+      window.addEventListener('resize', fitTerminal);
+      setTimeout(fitTerminal, 60);
+      setTimeout(fitTerminal, 240);
+
+      if (window.TermHost && window.TermHost.onReady) {
+        window.TermHost.onReady();
+      }
+    })();
+  </script>
+</body>
+</html>
