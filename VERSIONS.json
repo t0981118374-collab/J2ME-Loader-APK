@@ -1,14 +1,20 @@
 {
   "_version": "1.0.0",
-  "updatedAt": "2026-12-29T23:08:07.274Z",
-  "wave": "2/2",
-  "totalFiles": 75,
+  "updatedAt": "2026-12-29T23:14:56.552Z",
+  "wave": "1/1",
+  "totalFiles": 76,
   "files": {
+    ".env.example": {
+      "version": "1.0.0",
+      "sha256_16": "ad3ed5a69c9b1e2c",
+      "gitSha": "8609a88b1c3a806fd8a82a9d119b7f40d6fe0cba",
+      "size": 388
+    },
     ".github/workflows/build-apk.yml": {
       "version": "1.0.0",
-      "sha256_16": "1b15ccb2209354f1",
-      "gitSha": "f8f4ecd42f0008b83526571251192b2b49b83b68",
-      "size": 1685
+      "sha256_16": "b1631609c25e6335",
+      "gitSha": "1f68495e77a4dfdd3a7bb7174941e959d182ab02",
+      "size": 2505
     },
     ".gitignore": {
       "version": "1.0.0",

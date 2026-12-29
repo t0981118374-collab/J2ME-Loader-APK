@@ -15,13 +15,25 @@ jobs:
           java-version: '21'
       - name: Chuẩn bị mã nguồn
         run: |
-          # Nếu chỉ tải nguyên file zip lên repo thì giải nén đè vào đây
-          zip=$(ls -t *.zip 2>/dev/null | head -1 || true)
-          if [ -n "$zip" ]; then unzip -qo "$zip" -x '.github/*'; fi
+          zip=$(ls -t NanoShell*.zip 2>/dev/null | head -1 || true)
+          if [ -n "$zip" ]; then
+            # Build trong thư mục sạch, không dính file cũ trong repo
+            work=/tmp/src
+            mkdir -p $work && unzip -q "$zip" -d $work
+          elif [ -f build.gradle ] || [ -f settings.gradle ]; then
+            echo "::error::Repo còn file của dự án cũ. Hãy tải NanoShell-repo.zip lên gốc repo, hoặc dùng repo trống."
+            exit 1
+          else
+            work=$PWD
+          fi
+          cd $work
           tar xzf third_party/nano_j2me.tar.gz -C third_party
           test -f app/src/main/cpp/CMakeLists.txt
+          [ -f .env.example ] || echo "GEMINI_API_KEY=MY_GEMINI_API_KEY" > .env.example
+          echo "WORK=$work" >> "$GITHUB_ENV"
       - name: Build lõi game (arm64)
         run: |
+          cd "$WORK"
           cmake -S app/src/main/cpp -B /tmp/nj \
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release
@@ -30,11 +42,18 @@ jobs:
           cp /tmp/nj/libnj2me_cli.so app/src/main/jniLibs/arm64-v8a/
       - name: Build APK
         run: |
+          cd "$WORK"
           [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android \
             -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=Android Debug"
-          bash gradlew :app:assembleDebug
+          set -o pipefail
+          bash gradlew :app:assembleDebug --stacktrace 2>&1 | tee /tmp/gradle.log
           unzip -l app/build/outputs/apk/debug/*.apk | grep libnj2me_cli.so
           mkdir -p /tmp/apk && cp app/build/outputs/apk/debug/*.apk /tmp/apk/
+      - name: Nguyên nhân lỗi
+        if: failure()
+        run: |
+          grep -E -A20 "What went wrong|^e: " /tmp/gradle.log | head -60 | tee /tmp/why.txt
+          { echo '```'; cat /tmp/why.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: apk
